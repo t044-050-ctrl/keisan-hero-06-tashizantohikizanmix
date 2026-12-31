@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>計算ヒーロー06</title>
-  <meta property="og:title" content="計算ヒーロー06">
-    <meta property="og:description" content="【１年算数たし算ひき算】たし算とひき算をミックスした練習アプリです。">
-    <meta property="og:type" content="website">
+  <title>計算ヒーロー - たしざんとひきざんミックス</title>
+  <!-- ファビコン（オレンジフレア 全身 SVG データURI） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'%3E%3Ccircle cx='30' cy='35' r='30' fill='%23ffedd5'/%3E%3Cpath d='M18 28 L6 58 L22 52 L30 58 L38 52 L54 58 L42 28 Z' fill='%23f97316'/%3E%3Crect x='20' y='26' width='20' height='24' rx='4' fill='%23fb923c' stroke='%23ea580c' stroke-width='2'/%3E%3Cpath d='M30 30 L32 34 L36 34 L33 37 L34 41 L30 38 L26 41 L27 37 L24 34 L28 34 Z' fill='%23facc15'/%3E%3Crect x='19' y='44' width='22' height='4' rx='1' fill='%23facc15' stroke='%231e293b' stroke-width='0.8'/%3E%3Cpath d='M18 28 L10 40 L14 42 L20 32 Z' fill='%23fb923c' stroke='%23ea580c' stroke-width='1.5'/%3E%3Cpath d='M42 28 L50 40 L46 42 L40 32 Z' fill='%23fb923c' stroke='%23ea580c' stroke-width='1.5'/%3E%3Ccircle cx='30' cy='18' r='11' fill='%23f97316'/%3E%3Cpath d='M22 17 Q30 11 38 17 Q30 23 22 17 Z' fill='%23ffffff' stroke='%231e293b' stroke-width='1.5'/%3E%3Ccircle cx='26' cy='17' r='1.5' fill='%23ea580c'/%3E%3Ccircle cx='34' cy='17' r='1.5' fill='%23ea580c'/%3E%3Cpath d='M30 7 L30 2 M30 7 L26 4 M30 7 L34 4' stroke='%23facc15' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -248,13 +247,17 @@
         </div>
 
         <!-- ボタンエリア（色の変更なし） -->
-        <div class="mb-3 z-10 w-full max-w-sm flex gap-3 px-2">
-          <button onclick="startGameFromTitle()" class="flex-1 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-xl sm:text-2xl py-2.5 sm:py-3 px-4 rounded-2xl shadow-[0_5px_0_#be123c] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka border-2 border-white">
-            <i class="fa-solid fa-play text-lg sm:text-xl"></i>
+        <div class="mb-3 z-10 w-full max-w-lg flex gap-2 sm:gap-3 px-2">
+          <button onclick="startGameFromTitle()" class="flex-1 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-base sm:text-xl py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl shadow-[0_5px_0_#be123c] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-play text-sm sm:text-lg"></i>
             <span>スタート</span>
           </button>
-          <button onclick="openZukanModal()" class="flex-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 hover:from-cyan-500 hover:to-indigo-600 text-white font-black text-xl sm:text-2xl py-2.5 sm:py-3 px-4 rounded-2xl shadow-[0_5px_0_#1e40af] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka border-2 border-white">
-            <i class="fa-solid fa-book-open text-lg sm:text-xl"></i>
+          <button onclick="openPasswordLoadModal()" class="flex-1 bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-base sm:text-xl py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl shadow-[0_5px_0_#047857] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-key text-sm sm:text-lg"></i>
+            <span>つづきから</span>
+          </button>
+          <button onclick="openZukanModal()" class="flex-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 hover:from-cyan-500 hover:to-indigo-600 text-white font-black text-base sm:text-xl py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl shadow-[0_5px_0_#1e40af] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-book-open text-sm sm:text-lg"></i>
             <span>ずかん</span>
           </button>
         </div>
@@ -296,12 +299,15 @@
             <div class="w-12 sm:w-20 bg-rose-200 h-2 sm:h-3 rounded-full overflow-hidden border border-rose-300">
               <div id="bonus-meter-bar" class="bg-gradient-to-r from-amber-400 to-rose-500 h-full w-0 transition-all duration-300"></div>
             </div>
-            <span id="bonus-meter-text" class="text-[9px] sm:text-xs font-bold text-rose-700 font-fredoka whitespace-nowrap">0/50</span>
+            <span id="bonus-meter-text" class="text-[10px] sm:text-xs font-black text-rose-600 font-fredoka whitespace-nowrap">0/50</span>
           </div>
-
-          <button onclick="openZukanModal()" class="bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600 text-white font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5">
+          <button onclick="openZukanModal()" class="bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600 text-white font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5 whitespace-nowrap">
             <i class="fa-solid fa-book-open"></i>
             <span>ずかん</span>
+          </button>
+          <button onclick="openPasswordSaveModal()" class="bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5 whitespace-nowrap">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>セーブ</span>
           </button>
         </div>
       </div>
@@ -555,6 +561,76 @@
         <span>あつめたヒーロー: <span id="zukan-count" class="font-black text-rose-600 font-fredoka text-sm">0</span> / 20</span>
       </div>
 
+    </div>
+  </div>
+
+  <!-- モーダル：あいことば セーブ -->
+  <div id="save-password-modal" class="fixed inset-0 bg-pink-950/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-50 p-3">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl border-4 border-emerald-400 flex flex-col items-center gap-4 relative">
+      <button onclick="closePasswordSaveModal()" class="absolute top-3 right-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold w-8 h-8 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-2 text-emerald-700 font-black text-xl sm:text-2xl">
+        <i class="fa-solid fa-floppy-disk text-emerald-500"></i>
+        <span>セーブ（あいことば）</span>
+      </div>
+      <p class="text-xs sm:text-sm font-bold text-gray-600 text-center">
+        この 7けたの すうじを メモしてね！<br>
+        つぎは「つづきから」で つづけられるよ。
+      </p>
+      <div class="w-full bg-emerald-50 border-3 border-emerald-300 rounded-2xl py-4 px-3 flex flex-col items-center gap-2 shadow-inner">
+        <span id="save-password-code" class="text-4xl sm:text-5xl font-black text-emerald-700 font-fredoka tracking-[0.18em]">0000000</span>
+      </div>
+      <div class="flex gap-3 w-full">
+        <button onclick="copySavePassword()" class="flex-1 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black py-2.5 px-4 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none flex items-center justify-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-copy"></i>
+          <span id="copy-btn-text">コピーする</span>
+        </button>
+        <button onclick="closePasswordSaveModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-black py-2.5 px-4 rounded-2xl shadow-[0_4px_0_#9ca3af] active:translate-y-1 active:shadow-none whitespace-nowrap">
+          とじる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル：あいことば ロード（テンキー付き） -->
+  <div id="load-password-modal" class="fixed inset-0 bg-pink-950/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-50 p-3">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-emerald-400 flex flex-col items-center gap-3 relative">
+      <button onclick="closePasswordLoadModal()" class="absolute top-3 right-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold w-8 h-8 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-2 text-emerald-700 font-black text-lg sm:text-xl">
+        <i class="fa-solid fa-key text-emerald-500"></i>
+        <span>つづきから</span>
+      </div>
+      <div class="w-full bg-gray-50 border-3 border-emerald-300 rounded-2xl py-2.5 px-3 text-center shadow-inner">
+        <div id="load-password-display" class="text-3xl sm:text-4xl font-black text-gray-900 font-fredoka tracking-[0.2em] min-h-[2.5rem] flex items-center justify-center">
+          _______
+        </div>
+      </div>
+      <div id="load-password-error" class="text-xs font-black text-red-600 min-h-[1rem] text-center"></div>
+
+      <!-- テンキー (0〜9, けす, 1文字消去) -->
+      <div class="grid grid-cols-3 gap-2 w-full">
+        <button onclick="appendPasswordDigit('1')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">1</button>
+        <button onclick="appendPasswordDigit('2')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">2</button>
+        <button onclick="appendPasswordDigit('3')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">3</button>
+        <button onclick="appendPasswordDigit('4')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">4</button>
+        <button onclick="appendPasswordDigit('5')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">5</button>
+        <button onclick="appendPasswordDigit('6')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">6</button>
+        <button onclick="appendPasswordDigit('7')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">7</button>
+        <button onclick="appendPasswordDigit('8')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">8</button>
+        <button onclick="appendPasswordDigit('9')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">9</button>
+        <button onclick="clearPasswordInput()" class="bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 rounded-xl py-2.5 text-sm font-black text-amber-800 shadow-[0_3px_0_#fcd34d] active:translate-y-0.5 active:shadow-none whitespace-nowrap">けす</button>
+        <button onclick="appendPasswordDigit('0')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-xl py-2.5 text-2xl font-black text-gray-900 font-fredoka shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5 active:shadow-none">0</button>
+        <button onclick="backspacePasswordDigit()" class="bg-rose-100 hover:bg-rose-200 border-2 border-rose-300 rounded-xl py-2.5 text-lg font-black text-rose-700 shadow-[0_3px_0_#fda4af] active:translate-y-0.5 active:shadow-none">
+          <i class="fa-solid fa-delete-left"></i>
+        </button>
+      </div>
+
+      <button onclick="submitLoadPassword()" class="w-full bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-lg py-2.5 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none border-2 border-white">
+        はじめる！
+      </button>
     </div>
   </div>
 
@@ -2068,6 +2144,170 @@
           }
         }
       } catch (e) {}
+    }
+
+    // ==========================================
+    // 7桁のあいことば（暗号化セーブ／復号化ロード）
+    // ==========================================
+    let loadPasswordBuffer = '';
+
+    function encodeSavePassword(heroCount, dotCount, scoreVal) {
+      const h = Math.max(0, Math.min(20, Math.floor(heroCount)));
+      const d = Math.max(0, Math.min(99, Math.floor(dotCount)));
+      const s = Math.max(0, Math.min(999, Math.floor(scoreVal)));
+      const raw = h * 100000 + d * 1000 + s;
+      const encoded = ((raw * 3719) + 1842731) % 10000000;
+      return String(encoded).padStart(7, '0');
+    }
+
+    function decodeSavePassword(codeStr) {
+      if (!/^\d{7}$/.test(codeStr)) return null;
+      try {
+        const encoded = BigInt(codeStr);
+        const MOD = 10000000n;
+        const MULT = 3719n;
+        const OFFSET = 1842731n;
+
+        // 拡張ユークリッドの互除法で MULT の正確な逆元を計算
+        let t = 0n, newT = 1n;
+        let r = MOD, newR = MULT;
+        while (newR !== 0n) {
+          const q = r / newR;
+          [t, newT] = [newT, t - q * newT];
+          [r, newR] = [newR, r - q * newR];
+        }
+        const INV = (t % MOD + MOD) % MOD;
+
+        const diff = ((encoded - OFFSET) % MOD + MOD) % MOD;
+        const raw = Number((diff * INV) % MOD);
+
+        const h = Math.floor(raw / 100000);
+        const d = Math.floor((raw % 100000) / 1000);
+        const s = raw % 1000;
+
+        if (h < 0 || h > 20 || d < 0 || d > 99 || s < 0 || s > 999) {
+          return null;
+        }
+        return { h, d, s };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function openPasswordSaveModal() {
+      getAudioContext();
+      playSound('tap');
+      const h = unlockedHeroIds.length;
+      const d = connectedDotCount;
+      const s = totalScore;
+      const code = encodeSavePassword(h, d, s);
+
+      document.getElementById('save-password-code').innerText = code;
+      document.getElementById('copy-btn-text').innerText = 'コピーする';
+
+      const modal = document.getElementById('save-password-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closePasswordSaveModal() {
+      playSound('tap');
+      const modal = document.getElementById('save-password-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function copySavePassword() {
+      const code = document.getElementById('save-password-code').innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = code;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        playSound('cherry');
+        document.getElementById('copy-btn-text').innerText = 'コピーしたよ！';
+        setTimeout(() => {
+          const btnText = document.getElementById('copy-btn-text');
+          if (btnText) btnText.innerText = 'コピーする';
+        }, 2000);
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    function openPasswordLoadModal() {
+      getAudioContext();
+      playSound('tap');
+      loadPasswordBuffer = '';
+      updateLoadPasswordDisplay();
+      document.getElementById('load-password-error').innerText = '';
+      const modal = document.getElementById('load-password-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closePasswordLoadModal() {
+      playSound('tap');
+      const modal = document.getElementById('load-password-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function updateLoadPasswordDisplay() {
+      const padded = loadPasswordBuffer.padEnd(7, '_');
+      document.getElementById('load-password-display').innerText = padded;
+    }
+
+    function appendPasswordDigit(digit) {
+      playSound('tap');
+      if (loadPasswordBuffer.length < 7) {
+        loadPasswordBuffer += digit;
+        updateLoadPasswordDisplay();
+        document.getElementById('load-password-error').innerText = '';
+      }
+    }
+
+    function backspacePasswordDigit() {
+      playSound('tap');
+      if (loadPasswordBuffer.length > 0) {
+        loadPasswordBuffer = loadPasswordBuffer.slice(0, -1);
+        updateLoadPasswordDisplay();
+        document.getElementById('load-password-error').innerText = '';
+      }
+    }
+
+    function clearPasswordInput() {
+      playSound('tap');
+      loadPasswordBuffer = '';
+      updateLoadPasswordDisplay();
+      document.getElementById('load-password-error').innerText = '';
+    }
+
+    function submitLoadPassword() {
+      const errElem = document.getElementById('load-password-error');
+      if (loadPasswordBuffer.length !== 7) {
+        playSound('tap');
+        errElem.innerText = '7けたの すうじを いれてね！';
+        return;
+      }
+
+      const decoded = decodeSavePassword(loadPasswordBuffer);
+      if (!decoded) {
+        playSound('tap');
+        errElem.innerText = 'あいことばが ちがうよ！もういちど かくにんしてね。';
+        return;
+      }
+
+      playSound('correct');
+      unlockedHeroIds = HEROES_DATA.slice(0, decoded.h).map(hero => hero.id);
+      connectedDotCount = decoded.d;
+      totalScore = decoded.s;
+      bonusProgressPoints = 0;
+
+      if (!currentMotif) {
+        selectRandomMotif();
+      }
+      saveGameProgress();
+      closePasswordLoadModal();
+      startGameFromTitle();
     }
 
     window.onload = function() {
